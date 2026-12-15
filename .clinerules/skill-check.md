@@ -1,0 +1,1 @@
+Before starting any task, always review the available skills list first. If any skill's description is relevant to the user's request, call `use_skill` to load its instructions before exploring files or writing code.
