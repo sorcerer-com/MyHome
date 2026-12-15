@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Threading.Tasks;
 
 using MyHome.Models;
@@ -49,7 +49,7 @@ namespace MyHome.Systems.Actions
         private void Events_Handler(object sender, GlobalEventArgs e)
         {
             if (this.IsTriggered(sender, e))
-                Task.Run(this.Trigger);
+                Task.Run(() => this.Trigger(sender, e));
         }
 
         protected virtual bool IsTriggered(object sender, GlobalEventArgs e)

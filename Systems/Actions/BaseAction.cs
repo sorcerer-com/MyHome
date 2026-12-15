@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text.RegularExpressions;
 
 using MyHome.Models;
@@ -66,12 +66,12 @@ namespace MyHome.Systems.Actions
         {
         }
 
-        public bool Trigger()
+        public bool Trigger(object sender = null, EventArgs eventArgs = null)
         {
             logger.Trace($"Action triggered: {this.Name}");
             if (this.IsEnabled)
             {
-                if (!this.ExecuteScript())
+                if (!this.ExecuteScript(sender, eventArgs))
                     return false;
             }
             else
@@ -80,11 +80,12 @@ namespace MyHome.Systems.Actions
         }
 
 
-        private bool ExecuteScript()
+        private bool ExecuteScript(object sender = null, EventArgs eventArgs = null)
         {
             var script = Regex.Replace(this.Script, @" as \w*", ""); // remove " as <Type>" casts
             logger.Trace($"Execute script: {script}");
-            var result = MyHome.Instance.ExecuteJint(jint => jint.Evaluate($"{{ {script} }}"),
+            var result = MyHome.Instance.ExecuteJint(
+                jint => jint.SetValue("sender", sender).SetValue("eventArgs", eventArgs).Evaluate($"{{ {script} }}"),
                 $"execute action '{this.Name}' script:\n{script}");
 
             if (!result)

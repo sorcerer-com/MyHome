@@ -226,6 +226,8 @@ namespace MyHome.Controllers
 
             models += "var globals = {};\n\n";
             models += "let myHome: MyHome;\n\n";
+            models += "let sender: any;\n";
+            models += "let eventArgs: GlobalEventArgs;\n\n";
             var rooms = this.myHome.Rooms.ToDictionary(r => r.Name.Replace(" ", ""), r => $"new {r.GetType().Name}()");
             models += $"let Rooms = {JsonConvert.SerializeObject(rooms, Formatting.Indented).Replace("\"", "")}\n\n";
             var devices = this.myHome.Rooms.ToDictionary(r => r.Name.Replace(" ", ""), r => r.Devices.ToDictionary(d => d.Name.Replace(" ", ""), d => $"new {d.GetType().Name}()"));
